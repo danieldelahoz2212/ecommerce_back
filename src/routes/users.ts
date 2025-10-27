@@ -9,12 +9,13 @@ import {
   deleteUser,
   login,
 } from "../controllers/users";
+import { validateCreate } from "../middleware/userValidator";
 
 const router = Router();
 
 router.get("/", [verifyToken(["admin"])], getUsers);
 router.get("/:id", [verifyToken(["admin", "vendedor"])], getUser);
-router.post("/", postUser);
+router.post("/", validateCreate, postUser);
 router.patch("/rol", [verifyToken(["admin"])], patchRol);
 router.patch("/:id", [verifyToken(["admin", "vendedor", "cliente"])], patchUser);
 router.delete("/:id", [verifyToken(["admin", "vendedor"])], deleteUser);

@@ -7,6 +7,9 @@ import StateOrder from "../routes/stateorder";
 import rolRouters from "../routes/roles";
 import productImagesRouters from "../routes/product_images";
 import cors from "cors";
+import helmet from "helmet";
+import logger from "../middleware/logger";
+import errorHandler from "../middleware/errorHandler";
 
 import db from "../db/connection";
 
@@ -41,6 +44,8 @@ class Server {
   }
 
   middlewares() {
+    this.app.use(helmet());
+    this.app.use(logger);
     this.app.use(cors());
     this.app.use(express.json({ limit: "10mb" }));
     this.app.use(express.urlencoded({ extended: true, limit: "10mb" }));
@@ -55,6 +60,8 @@ class Server {
     this.app.use(this.apiPaths.stateOrder, StateOrder);
     this.app.use(this.apiPaths.rol, rolRouters);
     this.app.use(this.apiPaths.productImages, productImagesRouters);
+
+    this.app.use(errorHandler);
   }
 
   listen() {
